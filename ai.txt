@@ -108,3 +108,59 @@ chinese-food-site/
 3. CSS 文件开头用注释写明该文件的职责；
 4. 在代码全部输出完毕后，额外给出一段「素材准备清单」，列出 images/ 和 audio/ 下需要准备的文件名与建议尺寸/时长，方便我自行替换；
 5. 最后给出「验收自查表」，逐条对照考核要求确认已实现（导航、卡片、表格、列表、表单、音频、视频、动画、hover、响应式、页脚版权、ai.txt）。
+
+你是一名资深前端开发工程师。请基于我提供的“寻味中华”静态网站代码，在 index.html 首页新增一个“经典名菜轮播图”组件，并输出完整可运行代码与接入步骤。
+
+【背景与位置】
+- 站点名称：寻味中华；栏目：首页、八大菜系、节令食俗、非遗技艺。
+- 视觉气质：中华传统美食文化，雅致、克制、文化感强；建议主色为中国红/暖金/米白，标题可用衬线字体，卡片圆角、轻阴影，交互有 fade-in、card-lift 感。
+- 复用现有结构类名：container、section-title、section-subtitle、btn、btn-primary、btn-outline、fade-in、card-lift。
+- 轮播图插入位置：index.html 的 hero 区域之后、food-way 区域之前；或 #dishes“经典名菜”区域标题上方。请选择更协调的位置并说明理由。
+- 注意：我提供的 HTML 中部分区域存在标签闭合错位（如 article、table、section、footer 重复等）。不要重写整站；插入轮播图前只修复插入点附近必要的结构闭合，确保新代码结构合法，不破坏现有 header、导航、footer 和 common.js。
+
+【轮播内容】
+展示 4 张经典名菜 slide，数据可配置：
+1. 北京烤鸭：images/dish-roast-duck.jpg，标题“北京烤鸭”，副标题“色泽红润，皮脆肉嫩”，按钮“了解八大菜系”链接 cuisine.html。
+2. 麻婆豆腐：images/dish-mapo-tofu.jpg，标题“麻婆豆腐”，副标题“麻辣鲜香，川味经典”，按钮同上。
+3. 东坡肉：images/dish-dongpo-pork.jpg，标题“东坡肉”，副标题“红亮油润，入口即化”，按钮同上。
+4. 西湖醋鱼：images/dish-west-lake-fish.jpg，标题“西湖醋鱼”，副标题“鲜嫩酸甜，江南风味”，按钮同上。
+每张图片必须有准确 alt；缺图时用 CSS 渐变占位，不要出现破图。
+
+【功能需求】
+- 原生 HTML/CSS/JS 实现，不引入 jQuery、Swiper 等第三方库。
+- 支持自动播放，默认 5000ms；鼠标悬停、键盘 focus、页面不可见时暂停；prefers-reduced-motion 下不自动播放。
+- 支持上一张/下一张按钮、圆点指示器、键盘左右方向键切换。
+- 支持触摸滑动切换，阈值约 50px。
+- 无缝循环；切换动画平滑，建议 transform translateX，0.6s cubic-bezier。
+- 当前 slide 的标题、描述、按钮和渐变遮罩清晰可读；指示器高亮当前项。
+- 无 JS 时至少显示第一张，不能空白。
+
+【视觉与响应式】
+- 轮播容器宽度复用 .container；高度使用 clamp(320px, 50vw, 560px)，图片 object-fit: cover。
+- 桌面端显示左右箭头；移动端箭头可缩小或隐藏，保留圆点和触摸滑动。
+- 文字放在左下角，使用深色渐变遮罩保证可读性；标题、副标题、按钮层级清晰。
+- 新建 css/carousel.css 与 js/carousel.js，并在 index.html 中正确引入；CSS 变量优先复用 common.css 中已有变量，避免污染全局样式。
+- 类名建议：carousel-section、carousel、carousel-track、carousel-slide、carousel-caption、carousel-btn-prev、carousel-btn-next、carousel-dots、carousel-dot、is-active。
+
+【无障碍与性能】
+- 轮播区域使用 role="region"、aria-roledescription="carousel"、aria-label。
+- 按钮有 aria-label；圆点使用 aria-current；非当前 slide 设置 aria-hidden。
+- 首张图片 eager，其余 lazy；图片设置 width/height 或 aspect-ratio 避免 CLS。
+- JS 使用事件委托或清晰绑定，避免与 common.js 的 fade-in、scrollTop 冲突。
+
+【输出格式】
+请输出：
+1. 插入位置说明与必要的 HTML 修复说明；
+2. index.html 中新增的 HTML 片段；
+3. css/carousel.css 完整代码；
+4. js/carousel.js 完整代码；
+5. 接入步骤与验收清单。
+代码注释清晰，变量命名语义化，不要输出伪代码。
+
+【验收标准】
+- 页面打开后轮播自动播放且可手动切换；
+- 鼠标悬停、focus、切后台会暂停；
+- 移动端可滑动，布局不溢出；
+- 圆点、箭头、键盘操作正常；
+- 不破坏现有导航、页脚、common.js 功能；
+- 无控制台报错，图片缺失时有占位降级。
