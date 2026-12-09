@@ -1,0 +1,310 @@
+/* ============================================================
+   carousel.css - 经典名菜轮播图专属样式
+   职责：轮播容器、轨道、幻灯片、标题遮罩、箭头按钮、圆点指示器、序号 / 进度条 / 暂停按钮、响应式
+   要点：所有幻灯片都留在轨道内（不设 display:none），靠轨道 translateX 平移切换，
+        否则隐藏后的幻灯片会被平移出可视区，只剩一张能看见。
+   ============================================================ */
+
+/* 轮播区域整体：复用 .container 宽度，clamp 控制高度 */
+.carousel-section {
+  padding: 60px 0;
+  background-color: var(--bg-color);
+}
+
+.carousel-section .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 轮播主容器：relative 建立定位上下文，overflow:hidden 裁剪超出部分 */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  height: clamp(320px, 50vw, 560px);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+  background-color: #E8E0CE;
+}
+
+/* 轨道：flex 水平排列全部幻灯片，transform 实现平滑位移动画 */
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  height: 100%;
+}
+
+/* 幻灯片：不收缩、宽度等于容器宽度，保持在同一行，便于整体平移 */
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* 幻灯片图片：填充容器，object-fit: cover 避免拉伸变形 */
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #E8E0CE 0%, #D4C9B0 50%, #E8E0CE 100%);
+}
+
+/* 标题遮罩：底部深色渐变，保证文字在中浅色菜品图上也清晰可读 */
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 100px 40px 54px;
+  background:
+    radial-gradient(130% 110% at 0% 100%,
+      rgba(26, 22, 20, 0.78) 0%,
+      rgba(26, 22, 20, 0.34) 48%,
+      rgba(26, 22, 20, 0) 78%),
+    linear-gradient(to top,
+      rgba(26, 22, 20, 0.92) 0%,
+      rgba(26, 22, 20, 0.72) 32%,
+      rgba(26, 22, 20, 0.36) 62%,
+      rgba(26, 22, 20, 0) 100%);
+  color: var(--text-white);
+  box-sizing: border-box;
+}
+
+.carousel-caption h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: var(--accent-color);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.carousel-caption p {
+  font-size: clamp(14px, 2.5vw, 17px);
+  margin: 0 0 20px;
+  color: var(--text-white);
+  opacity: 0.95;
+}
+
+/* 幻灯片内的跳转按钮 */
+.carousel-caption .carousel-btn {
+  display: inline-block;
+  padding: 10px 26px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* 轮播箭头：左右圆形按钮 */
+.carousel-btn-prev,
+.carousel-btn-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--text-white);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 12;
+}
+
+.carousel-btn-prev {
+  left: 20px;
+}
+
+.carousel-btn-next {
+  right: 20px;
+}
+
+.carousel-btn-prev:hover,
+.carousel-btn-next:hover,
+.carousel-btn-prev:focus-visible,
+.carousel-btn-next:focus-visible {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 4px 12px rgba(166, 43, 31, 0.35);
+}
+
+/* 圆点指示器：绝对定位在容器底部，外加半透明胶囊底，适应深浅不同的菜品图 */
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background-color: rgba(26, 22, 20, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  z-index: 13;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), width var(--transition-fast);
+}
+
+.carousel-dot:hover,
+.carousel-dot:focus-visible {
+  background-color: var(--accent-color);
+  transform: scale(1.2);
+}
+
+/* 当前页圆点：拉长成短横条，与中式印章的方硬感呼应 */
+.carousel-dot.is-active {
+  width: 22px;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+}
+
+/* 当前序号：右下角，衬线体 + 等宽数字 */
+.carousel-counter {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 13;
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #FFF7E6;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* 自动播放进度条：贴底一条金色细线 */
+.carousel-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.16);
+  z-index: 13;
+  overflow: hidden;
+}
+
+.carousel-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+/* 暂停 / 播放按钮 */
+.carousel-pause {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 13;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-white);
+  background-color: rgba(43, 43, 43, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.carousel-pause:hover,
+.carousel-pause:focus-visible {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* 减少动画模式：隐藏自动播放相关控件 */
+.carousel.is-static .carousel-pause,
+.carousel.is-static .carousel-progress {
+  display: none;
+}
+
+/* 移动端隐藏箭头，保留触摸滑动与圆点 */
+@media (max-width: 768px) {
+  .carousel-btn-prev,
+  .carousel-btn-next {
+    display: none;
+  }
+
+  .carousel-caption {
+    padding: 70px 24px 46px;
+  }
+
+  .carousel-counter {
+    display: none;
+  }
+
+  .carousel-dots {
+    bottom: 16px;
+  }
+}
+
+/* 减少动画：prefers-reduced-motion 下禁用位移动画 */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
+  .carousel-slide {
+    transition: none;
+  }
+}
+
+/* 响应式：小屏标题与内边距微调 */
+@media (max-width: 480px) {
+  .carousel {
+    height: clamp(360px, 94vw, 420px);
+  }
+
+  .carousel-caption {
+    padding: 78px 18px 42px;
+  }
+
+  .carousel-caption h3 {
+    font-size: 21px;
+    margin-bottom: 6px;
+  }
+
+  .carousel-caption p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .carousel-caption .carousel-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+
+  .carousel-dots {
+    gap: 7px;
+    padding: 6px 11px;
+  }
+}

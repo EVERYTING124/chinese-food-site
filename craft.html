@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗技艺 | 寻味中华</title>
+  <meta name="description" content="了解中华美食相关非物质文化遗产技艺，包括豆腐制作、火腿腌制、茶炒酒酿等传统技艺的传承与保护。">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/craft.css">
+</head>
+<body>
+  <button class="scroll-to-top" id="scrollTop" aria-label="回到顶部">↑</button>
+
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">寻味<span>中华</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="cuisine.html">八大菜系</a>
+        <a href="festival.html">节令食俗</a>
+        <a href="craft.html">非遗技艺</a>
+        <a href="login.html" class="nav-login">登录</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">联系我们</a>
+      <button class="nav-toggle" id="navToggle" aria-label="展开/收起导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html">首页</a>
+      <a href="cuisine.html">八大菜系</a>
+      <a href="festival.html">节令食俗</a>
+      <a href="craft.html">非遗技艺</a>
+      <a href="login.html" class="nav-login">登录</a>
+      <a href="#contact" class="btn btn-primary nav-mobile-cta">联系我们</a>
+    </div>
+  </header>
+
+  <!-- 非遗技艺介绍：三张技艺卡片 -->
+  <section class="craft-intro fade-in">
+    <div class="container">
+      <div class="section-title">
+        <h2>非遗技艺与传承</h2>
+      </div>
+      <p class="section-subtitle">中华美食非物质文化遗产，匠心传承千年风味</p>
+
+      <div class="craft-grid">
+        <!-- 卡片 1：豆腐制作 -->
+        <article class="craft-card card-lift">
+          <div class="craft-card-image">
+            <img src="images/tofu.jpg" alt="豆腐传统制作技艺，展示豆腐制作过程">
+          </div>
+          <div class="craft-card-content">
+            <h3>豆腐传统制作技艺</h3>
+            <div class="craft-tags">
+              <span class="craft-tag">非遗项目</span>
+              <span class="craft-tag">豆制品</span>
+            </div>
+            <p>选用优质黄豆，经浸泡、磨浆、煮浆、卤点、压模等工序制作而成，豆腐细嫩爽滑，营养丰富。</p>
+          </div>
+        </article>
+
+        <!-- 卡片 2：火腿腌制 -->
+        <article class="craft-card card-lift">
+          <div class="craft-card-image">
+            <img src="images/ham.jpg" alt="金华火腿腌制技艺，展示火腿腌制过程">
+          </div>
+          <div class="craft-card-content">
+            <h3>金华火腿腌制技艺</h3>
+            <div class="craft-tags">
+              <span class="craft-tag">非遗项目</span>
+              <span class="craft-tag">肉制品</span>
+            </div>
+            <p>选用“两头黑”猪后腿，经修整、腌制、发酵、晾晒等多道工序，火腿色泽红润，香气浓郁。</p>
+          </div>
+        </article>
+
+        <!-- 卡片 3：龙井茶炒制 -->
+        <article class="craft-card card-lift">
+          <div class="craft-card-image">
+            <img src="images/tea.jpg" alt="龙井茶炒制技艺，展示茶叶炒制过程">
+          </div>
+          <div class="craft-card-content">
+            <h3>龙井茶炒制技艺</h3>
+            <div class="craft-tags">
+              <span class="craft-tag">非遗项目</span>
+              <span class="craft-tag">茶叶</span>
+            </div>
+            <p>采摘嫩芽，经摊青、杀青、揉捻、烘干等工序，茶汤色泽翠绿，香气清幽，滋味鲜爽。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 长文图文混排：float 实现图文环绕 -->
+  <section class="craft-articles fade-in">
+    <div class="container">
+      <div class="section-title">
+        <h2>匠心工序</h2>
+      </div>
+      <p class="section-subtitle">三道工序，看非遗技艺如何把时间做成味道</p>
+
+      <!-- 第一行：豆腐（图片左浮） -->
+      <article class="article-row clearfix">
+        <div class="article-image">
+          <img src="images/craft-tofu-detail.jpg" alt="豆腐制作详细图片，展示传统豆腐制作工序">
+        </div>
+        <div class="article-content">
+          <h3>豆腐制作的匠心工序</h3>
+          <span class="article-meta">非遗技艺 · 豆制品</span>
+          <p>传统豆腐制作讲究“水、豆、火、点”四要素。首先选用饱满的黄豆，浸泡后磨成细浆，煮沸后滤出豆浆，再加入卤水点凝，使豆浆凝固成豆花，最后装入模具压制出水，即得嫩滑豆腐。每一道工序都需要匠人的经验与耐心，才能做出色泽洁白、质地细腻的豆腐。</p>
+          <figure class="craft-figure">
+            <img src="images/craft-tofu-process.jpg" alt="豆腐制作工序示意图，从浸泡到压模">
+            <figcaption>传统豆腐制作工序：浸泡、磨浆、煮浆、卤点、压模</figcaption>
+          </figure>
+          <p>豆腐不仅是日常食材，更承载着中国饮食文化中“以素为美”的理念。从寺庙素斋到民间家常菜，豆腐以其平实的身份滋养了几代中国人。</p>
+        </div>
+      </article>
+
+      <!-- 第二行：火腿（图片右浮） -->
+      <article class="article-row clearfix">
+        <div class="article-image">
+          <img src="images/craft-ham-detail.jpg" alt="金华火腿腌制详细图片，展示火腿晾晒过程">
+        </div>
+        <div class="article-content">
+          <h3>金华火腿的时间之美</h3>
+          <span class="article-meta">非遗技艺 · 肉制品</span>
+          <p>金华火腿腌制技艺有着悠久的历史，选用本地“两头黑”猪后腿作为原料，经过修整、涂盐、摆叠、洗盐、发酵、晾晒等多个环节，整个过程需时半年以上。火腿在时间与空气的作用下，逐渐呈现出“色红、香浓、味鲜、形方”的特点。</p>
+          <figure class="craft-figure">
+            <img src="images/craft-ham-process.jpg" alt="金华火腿腌制工序，展示传统腌制方法">
+            <figcaption>金华火腿传统腌制技艺，需时半年以上方成正品</figcaption>
+          </figure>
+          <p>火腿不仅可直接食用，更是许多名菜的关键配料，如佛跳墙、东坡肉等，都离不开火腿提鲜的作用，体现了中国烹饪中“以肉佐味”的精妙。</p>
+        </div>
+      </article>
+
+      <!-- 第三行：龙井茶（图片左浮） -->
+      <article class="article-row clearfix">
+        <div class="article-image">
+          <img src="images/craft-tea-detail.jpg" alt="龙井茶炒制详细图片，展示茶叶炒青过程">
+        </div>
+        <div class="article-content">
+          <h3>龙井茶的炒制艺术</h3>
+          <span class="article-meta">非遗技艺 · 茶叶</span>
+          <p>西湖龙井茶以色绿、香郁、味甘、形美四绝著称。炒制是龙井茶制作的关键环节，茶匠需要在高温的铁锅中，用手不断拨动、按揉茶叶，使水分蒸发、香气释放，最终形成扁平光滑、尖挺如枪的形状。</p>
+          <figure class="craft-figure">
+            <img src="images/craft-tea-process.jpg" alt="龙井茶炒制过程，展示传统炒青技艺">
+            <figcaption>龙井茶传统炒制技艺，凭茶匠手感掌握火候</figcaption>
+          </figure>
+          <p>一壶好茶不仅是饮品，更是一种生活方式。茶的炒制与品饮，体现了中国人追求宁静、淡泊、与自然和谐共处的生命哲学。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 留言 / 预约体验 -->
+  <section class="craft-form-section fade-in">
+    <div class="container">
+      <div class="form-container">
+        <h2>留言 / 预约体验</h2>
+        <p class="form-subtitle">预约非遗技艺体验，亲手制作传统美食</p>
+        <form class="reservation-form" id="reservationForm" novalidate>
+          <div class="form-group">
+            <label for="name">姓名 <span class="required-mark">*</span></label>
+            <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+            <div class="error-msg" id="nameError">请输入姓名</div>
+          </div>
+          <div class="form-group">
+            <label for="email">邮箱 <span class="required-mark">*</span></label>
+            <input type="email" id="email" name="email" placeholder="请输入您的邮箱" required>
+            <div class="error-msg" id="emailError">请输入有效的邮箱地址</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">联系电话 <span class="required-mark">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="请输入您的手机号" required>
+            <div class="error-msg" id="phoneError">请输入有效的手机号码</div>
+          </div>
+          <div class="form-group">
+            <label for="project">感兴趣的项目</label>
+            <select id="project" name="project">
+              <option value="">请选择项目</option>
+              <option value="tofu">豆腐传统制作技艺体验</option>
+              <option value="ham">金华火腿腌制技艺体验</option>
+              <option value="tea">龙井茶炒制技艺体验</option>
+              <option value="other">其他非遗项目</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="count">体验人数</label>
+            <input type="number" id="count" name="count" min="1" max="20" value="1">
+          </div>
+          <div class="form-group full-width">
+            <label for="message">留言</label>
+            <textarea id="message" name="message" rows="4" placeholder="请输入您的留言或特殊要求"></textarea>
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="agree" name="agree" required>
+            <label for="agree">我已阅读并同意预约条款</label>
+            <div class="error-msg" id="agreeError">请勾选同意条款</div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">提交预约</button>
+            <button type="reset" class="btn btn-outline">重置</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">寻味<span class="footer-logo-sub">中华</span></span>
+          <p class="footer-desc">致力于传播中华传统美食文化，让更多人了解和热爱中国饮食文明。</p>
+        </div>
+        <div class="footer-nav">
+          <h3>快捷导航</h3>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="cuisine.html">八大菜系</a></li>
+            <li><a href="festival.html">节令食俗</a></li>
+            <li><a href="craft.html">非遗技艺</a></li>
+            <li><a href="#contact">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h3>联系方式</h3>
+          <ul>
+            <li><span class="icon-placeholder"></span><span>邮箱：info@xunweizhonghua.com</span></li>
+            <li><span class="icon-placeholder"></span><span>电话：010-8888-8888</span></li>
+            <li><span class="icon-placeholder"></span><span>地址：北京市朝阳区中华文化园</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>© 2026 寻味中华 · 中华传统美食文化网站</p>
+        <p>制作人：张三（学号：2021051234） | 班级：前端开发21级</p>
+        <p>联系邮箱：info@xunweizhonghua.com | 本站为课程考核作品，仅供学习交流</p>
+        <p>图片素材来源于网络，侵删</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

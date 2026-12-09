@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>寻味中华 | 一箸一世界，一味一千年</title>
+  <meta name="description" content="中华传统美食文化网站，探索八大菜系、节令食俗与非遗技艺，品味五千年饮食文明。">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+  <button class="scroll-to-top" id="scrollTop" aria-label="回到顶部">↑</button>
+
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">寻味<span>中华</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="cuisine.html">八大菜系</a>
+        <a href="festival.html">节令食俗</a>
+        <a href="craft.html">非遗技艺</a>
+        <a href="login.html" class="nav-login">登录</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">联系我们</a>
+      <button class="nav-toggle" id="navToggle" aria-label="展开/收起导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html">首页</a>
+      <a href="cuisine.html">八大菜系</a>
+      <a href="festival.html">节令食俗</a>
+      <a href="craft.html">非遗技艺</a>
+      <a href="login.html" class="nav-login">登录</a>
+      <a href="#contact" class="btn btn-primary nav-mobile-cta">联系我们</a>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <h1>寻味中华</h1>
+    <p>一箸一世界，一味一千年</p>
+    <a href="#dishes" class="btn btn-primary">探索名菜</a>
+    <a href="#entrance" class="btn btn-outline">了解板块</a>
+  </section>
+
+  <!-- 经典名菜轮播图：8 张幻灯片，箭头 / 圆点 / 触摸 / 键盘均可切换 -->
+  <section class="carousel-section fade-in" id="carousel">
+    <div class="container">
+      <div class="section-title">
+        <h2>风味轮播</h2>
+      </div>
+      <p class="section-subtitle">从宴席名菜到节令点心，八种味道看遍中华</p>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="中华风味轮播">
+        <div class="carousel-track">
+          <div class="carousel-slide is-active" role="group" aria-roledescription="幻灯片" aria-label="第 1 张，共 8 张">
+            <img src="images/dish-roast-duck.jpg" alt="北京烤鸭，色泽红润，皮脆肉嫩" width="1200" height="600" decoding="async">
+            <div class="carousel-caption">
+              <h3>北京烤鸭</h3>
+              <p>色泽红润，皮脆肉嫩，京味之首</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解八大菜系</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 2 张，共 8 张">
+            <img src="images/dish-mapo-tofu.jpg" alt="麻婆豆腐，色泽红亮，麻辣鲜香" width="1200" height="600" decoding="async">
+            <div class="carousel-caption">
+              <h3>麻婆豆腐</h3>
+              <p>麻辣鲜香，一勺入魂的川味经典</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解八大菜系</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 3 张，共 8 张">
+            <img src="images/dish-dongpo-pork.jpg" alt="东坡肉，红亮油润，肥而不腻" width="1200" height="600" decoding="async">
+            <div class="carousel-caption">
+              <h3>东坡肉</h3>
+              <p>红亮油润，入口即化，江南名菜</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解八大菜系</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 4 张，共 8 张">
+            <img src="images/dish-west-lake-fish.jpg" alt="西湖醋鱼，鱼肉鲜嫩，汤汁酸甜" width="1200" height="600" decoding="async">
+            <div class="carousel-caption">
+              <h3>西湖醋鱼</h3>
+              <p>鲜嫩酸甜，宋时流传至今的杭帮味</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解八大菜系</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 5 张，共 8 张">
+            <img src="images/sichuan.jpg" alt="川菜拼盘，包含麻婆豆腐、宫保鸡丁与水煮鱼" width="1200" height="750" decoding="async">
+            <div class="carousel-caption">
+              <h3>川味三绝</h3>
+              <p>麻婆豆腐 · 宫保鸡丁 · 水煮鱼，一桌麻辣鲜香</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解川菜</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 6 张，共 8 张">
+            <img src="images/guangdong.jpg" alt="粤式家宴，包含白切鸡、烧肉、虾饺与老火靓汤" width="1200" height="750" decoding="async">
+            <div class="carousel-caption">
+              <h3>粤式家宴</h3>
+              <p>白切鸡 · 烧肉 · 虾饺 · 老火靓汤，讲究原汁原味</p>
+              <a href="cuisine.html" class="btn btn-primary carousel-btn">了解粤菜</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 7 张，共 8 张">
+            <img src="images/dragonboat-zongzi.jpg" alt="端午粽子，粽叶包裹糯米，清香软糯" width="1200" height="800" decoding="async">
+            <div class="carousel-caption">
+              <h3>端午粽子</h3>
+              <p>粽叶清香，端午应节的时令之味</p>
+              <a href="festival.html" class="btn btn-primary carousel-btn">了解节令食俗</a>
+            </div>
+          </div>
+          <div class="carousel-slide" role="group" aria-roledescription="幻灯片" aria-label="第 8 张，共 8 张">
+            <img src="images/midautumn-mooncake.jpg" alt="中秋月饼，饼皮金黄，馅料香甜" width="1200" height="800" decoding="async">
+            <div class="carousel-caption">
+              <h3>中秋月饼</h3>
+              <p>饼皮金黄，团圆时刻的一口甜香</p>
+              <a href="festival.html" class="btn btn-primary carousel-btn">了解节令食俗</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-btn-prev" aria-label="上一张">‹</button>
+        <button type="button" class="carousel-btn-next" aria-label="下一张">›</button>
+
+        <!-- 圆点由 carousel.js 按幻灯片数量生成 -->
+        <div class="carousel-dots" role="tablist" aria-label="轮播指示器"></div>
+        <span class="carousel-counter" aria-hidden="true">01 / 08</span>
+        <button type="button" class="carousel-pause" aria-label="暂停自动播放" aria-pressed="false">Ⅱ</button>
+
+        <div class="carousel-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="food-way fade-in" id="foodWay">
+    <div class="container">
+      <div class="way-content">
+        <h2>饮食之道</h2>
+        <p>中华饮食文化博大精深，讲究“色、香、味、形、器、意”六者合一。从宫廷御膳到民间小吃，从南方水乡到北方塞外，每一道菜肴都承载着历史的记忆与地域的风情。食材天然、烹饪精细、讲究时令、强调养生，是中华民族智慧的结晶，也是连接人与人、人与自然的重要纽带。</p>
+      </div>
+      <div class="vertical-text">中华饮食文化</div>
+    </div>
+  </section>
+
+  <section class="entrance-cards fade-in" id="entrance">
+    <div class="container">
+      <div class="section-title">
+        <h2>三大板块</h2>
+      </div>
+      <p class="section-subtitle">从菜系到节俗，从技艺到传承，全方位了解中华美食文化</p>
+      <div class="cards-grid">
+        <a href="cuisine.html" class="card-item card-lift fade-in">
+          <div class="card-image">
+            <img src="images/cuisine-card.jpg" alt="八大菜系图片，展示各地代表菜肴">
+          </div>
+          <div class="card-content">
+            <h3>八大菜系</h3>
+            <p>鲁、川、粤、苏、闽、浙、湘、徽，八大菜系各具特色，领略地域风味。</p>
+          </div>
+        </a>
+        <a href="festival.html" class="card-item card-lift fade-in">
+          <div class="card-image">
+            <img src="images/festival-card.jpg" alt="节令食俗图片，展示传统节日美食">
+          </div>
+          <div class="card-content">
+            <h3>节令食俗</h3>
+            <p>春节饺子、端午粽子、中秋月饼，节日美食背后的习俗与故事。</p>
+          </div>
+        </a>
+        <a href="craft.html" class="card-item card-lift fade-in">
+          <div class="card-image">
+            <img src="images/craft-card.jpg" alt="非遗技艺图片，展示传统制作技艺">
+          </div>
+          <div class="card-content">
+            <h3>非遗技艺</h3>
+            <p>豆腐制作、火腿腌制、茶炒酒酿，非物质文化遗产的传承与保护。</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="classic-dishes fade-in" id="dishes">
+    <div class="container">
+      <div class="section-title">
+        <h2>经典名菜</h2>
+      </div>
+      <p class="section-subtitle">色香味俱全的经典佳肴，每一道都是舌尖上的艺术</p>
+
+      <div class="dish-row clearfix">
+        <div class="dish-image">
+          <img src="images/dish-roast-duck.jpg" alt="北京烤鸭，色泽红润，皮脆肉嫩">
+        </div>
+        <div class="dish-content">
+          <h3>北京烤鸭</h3>
+          <span class="dish-origin">发源地：北京</span>
+          <p>北京烤鸭是北京传统名菜，以其色泽红润、肉质鲜嫩、肥而不腻著称。选用特种肉鸭，经树枝火烤制而成，皮脆肉嫩，搭配薄饼、甜面酱与葱丝，是中国饮食文化的重要代表。</p>
+          <a href="cuisine.html" class="btn btn-outline">了解详情</a>
+        </div>
+      </div>
+
+      <div class="dish-row clearfix">
+        <div class="dish-image">
+          <img src="images/dish-mapo-tofu.jpg" alt="麻婆豆腐，色泽红亮，麻辣鲜香">
+        </div>
+        <div class="dish-content">
+          <h3>麻婆豆腐</h3>
+          <span class="dish-origin">发源地：四川成都</span>
+          <p>麻婆豆腐是川菜代表菜品之一，以麻、辣、烫、酥、鲜、嫩、活七个字概括其特点。豆腐细嫩，肉末碎粒，辣椒红亮，浇头油亮，味道鲜美，是体现川菜麻辣鲜香风格的经典之作。</p>
+          <a href="cuisine.html" class="btn btn-outline">了解详情</a>
+        </div>
+      </div>
+
+      <div class="dish-row clearfix">
+        <div class="dish-image">
+          <img src="images/dish-dongpo-pork.jpg" alt="东坡肉，红亮油润，入口即化">
+        </div>
+        <div class="dish-content">
+          <h3>东坡肉</h3>
+          <span class="dish-origin">发源地：浙江杭州</span>
+          <p>东坡肉是汉族传统名菜，属于浙菜系。相传由北宋大文豪苏东坡在杭州任上改良而成。肉块肥瘦相间，红亮油润，入口即化，咬之不腻，色泽红润，香气扑鼻，是江南名菜中的经典。</p>
+          <a href="cuisine.html" class="btn btn-outline">了解详情</a>
+        </div>
+      </div>
+
+      <div class="dish-row clearfix">
+        <div class="dish-image">
+          <img src="images/dish-west-lake-fish.jpg" alt="西湖醋鱼，鱼肉鲜嫩，汤汁酸甜">
+        </div>
+        <div class="dish-content">
+          <h3>西湖醋鱼</h3>
+          <span class="dish-origin">发源地：浙江杭州</span>
+          <p>西湖醋鱼是浙江省杭州市的传统名菜，选用西湖鲜活草鱼，以糖、醋调制汤汁，鱼肉鲜嫩，汤汁酸甜适口，色泽金黄。此菜形似黄鱼，以草鱼代之，味道更为鲜美，是宋代流传至今的经典。</p>
+          <a href="cuisine.html" class="btn btn-outline">了解详情</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="data-section fade-in" id="data">
+    <div class="container">
+      <div class="section-title">
+        <h2>数据中华</h2>
+      </div>
+      <p class="section-subtitle">用数字读懂中华饮食文化的博大精深</p>
+      <ul class="data-list">
+        <li class="data-item">
+          <span class="data-number" data-target="34">0</span>
+          <span class="data-label">个省级行政区</span>
+        </li>
+        <li class="data-item">
+          <span class="data-number" data-target="8">0</span>
+          <span class="data-label">大传统菜系</span>
+        </li>
+        <li class="data-item">
+          <span class="data-number" data-target="5000">0</span>
+          <span class="data-label">年饮食文明史</span>
+        </li>
+        <li class="data-item">
+          <span class="data-number" data-target="24">0</span>
+          <span class="data-label">个传统节气</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 美食纪录片：本地 MP4，覆盖各地菜品 -->
+  <section class="video-section fade-in" id="video">
+    <div class="container">
+      <div class="video-title">美食纪录片</div>
+      <div class="video-container">
+        <video controls preload="metadata" playsinline poster="images/video-poster.jpg" width="1280" height="720">
+          <source src="images/food-documentary.mp4" type="video/mp4">
+          您的浏览器不支持 video 标签，请尝试更新浏览器后观看《中华美食纪录片》。
+        </video>
+      </div>
+      <p class="video-desc">纪录片短片《一箸一世界》：从北京烤鸭到川味三绝，从粤式家宴到江南时令，12 秒走过一方水土一方味。</p>
+    </div>
+  </section>
+
+  <div class="solar-terms-marquee">
+    <div class="container">
+      <div class="marquee-content">春节 饺子 · 元宵 汤圆 · 清明 青团 · 端午 粽子 · 中秋 月饼 · 冬至 饺子/汤圆 · 小年 灶糖 · 立春 春饼 · 雨水 荠菜 · 惊蛰 梨 · 春分 茼蒿 · 清明 蚕豆 · 谷雨 香椿 · 立夏 绿豆 · 小满 苦菜 · 芒种 梅子 · 夏至 莲藕 · 小暑 瓜 · 大暑 仙草 · 立秋 西瓜 · 处时 龙眼 · 白露 荸荠 · 秋分 螃蟹 · 寒露 菊花茶 · 霜降 栗子 · 立冬 葱 · 小雪 白菜 · 大雪 羊肉 · 冬至 羊肉汤</div>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">寻味<span class="footer-logo-sub">中华</span></span>
+          <p class="footer-desc">致力于传播中华传统美食文化，让更多人了解和热爱中国饮食文明，从一道菜品读懂千年历史。</p>
+        </div>
+        <div class="footer-nav">
+          <h3>快捷导航</h3>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="cuisine.html">八大菜系</a></li>
+            <li><a href="festival.html">节令食俗</a></li>
+            <li><a href="craft.html">非遗技艺</a></li>
+            <li><a href="#contact">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h3>联系方式</h3>
+          <ul>
+            <li>
+              <span class="icon-placeholder"></span>
+              <span>邮箱：info@xunweizhonghua.com</span>
+            </li>
+            <li>
+              <span class="icon-placeholder"></span>
+              <span>电话：010-8888-8888</span>
+            </li>
+            <li>
+              <span class="icon-placeholder"></span>
+              <span>地址：北京市朝阳区中华文化园</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p>© 2026 寻味中华 · 中华传统美食文化网站</p>
+        <p>制作人：张三（学号：2021051234） | 班级：前端开发21级</p>
+        <p>联系邮箱：info@xunweizhonghua.com | 本站为课程考核作品，仅供学习交流</p>
+        <p>图片素材来源于网络，侵删</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/carousel.js"></script>
+</body>
+</html>

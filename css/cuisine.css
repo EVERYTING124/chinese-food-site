@@ -1,0 +1,296 @@
+/* ============================================================
+   cuisine.css - 八大菜系页专属样式
+   职责：菜系 Banner、对比表格、卡片网格、筛选按钮、侧边栏小贴士样式
+   ============================================================ */
+
+/* 页面顶部 Banner */
+.cuisine-banner {
+  position: relative;
+  height: 300px;
+  background-image: linear-gradient(rgba(43, 43, 43, 0.5), rgba(43, 43, 43, 0.5)), url("../images/cuisine-banner.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-white);
+  text-align: center;
+}
+
+.cuisine-banner h1 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 40px;
+  color: var(--accent-color);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 面包屑导航 */
+.breadcrumb {
+  padding: 20px 0;
+  font-size: 14px;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumb ul {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.breadcrumb li::after {
+  content: "›";
+  margin-left: 12px;
+  color: var(--accent-color);
+}
+
+.breadcrumb li:last-child::after {
+  content: "";
+  margin-left: 0;
+}
+
+.breadcrumb a {
+  color: var(--text-light);
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus {
+  color: var(--primary-color);
+}
+
+/* 八大菜系对比表 */
+.comparison-section {
+  padding: 60px 0;
+  background-color: var(--bg-color);
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cuisine-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  font-size: 15px;
+}
+
+.cuisine-table th {
+  background-color: var(--secondary-color);
+  color: var(--text-white);
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 16px;
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: bold;
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.cuisine-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #E8E0CE;
+  color: var(--text-color);
+}
+
+/* 斑马纹：偶数行背景色 */
+.cuisine-table tr:nth-child(even) {
+  background-color: #FDF8EC;
+}
+
+/* hover 高亮行 */
+.cuisine-table tr:hover {
+  background-color: #FFF3E0;
+  transition: background-color var(--transition-fast);
+}
+
+.cuisine-table td:first-child {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* 筛选按钮区 */
+.filter-section {
+  padding: 50px 0 30px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.filter-btn:hover,
+.filter-btn:focus {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.filter-btn.active {
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  border-color: var(--primary-color);
+}
+
+/* 菜系卡片网格：CSS Grid */
+.cuisine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding-bottom: 60px;
+}
+
+.cuisine-card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: all var(--transition-normal);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 筛选隐藏卡片 */
+.cuisine-card.hidden {
+  display: none;
+}
+
+.cuisine-card-image {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cuisine-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.cuisine-card:hover .cuisine-card-image img {
+  transform: scale(1.1);
+}
+
+.cuisine-card-content {
+  padding: 20px;
+}
+
+.cuisine-card-content h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.cuisine-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.cuisine-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #FDF8EC;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.cuisine-card-content p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* 侧边栏：饮食小贴士 */
+aside.sidebar {
+  grid-column: 1 / -1;
+  background-color: #FDF8EC;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 25px;
+  margin-top: 30px;
+}
+
+aside.sidebar h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent-color);
+  display: inline-block;
+}
+
+aside.sidebar ul li {
+  font-size: 15px;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+aside.sidebar ul li::before {
+  content: "•";
+  color: var(--accent-color);
+  position: absolute;
+  left: 4px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 响应式 */
+@media (max-width: 992px) {
+  .cuisine-banner h1 {
+    font-size: 32px;
+  }
+  .cuisine-table th,
+  .cuisine-table td {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cuisine-banner {
+    height: 220px;
+  }
+  .cuisine-banner h1 {
+    font-size: 26px;
+  }
+  .filter-section {
+    gap: 8px;
+  }
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cuisine-table th,
+  .cuisine-table td {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .cuisine-grid {
+    grid-template-columns: 1fr;
+  }
+}

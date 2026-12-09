@@ -1,0 +1,365 @@
+/* ============================================================
+   craft.css - 非遗技艺与传承页专属样式
+   职责：非遗技艺卡片、figure/figcaption 图文排版、留言预约表单样式
+   ============================================================ */
+
+/* 非遗技艺介绍区：顶部留出固定导航的高度，避免标题被页头压住 */
+.craft-intro {
+  padding: calc(var(--header-height) + 60px) 0 80px;
+  background-color: var(--bg-color);
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 0;
+}
+
+.craft-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-normal);
+}
+
+.craft-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.craft-card-image {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.craft-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.craft-card:hover .craft-card-image img {
+  transform: scale(1.1);
+}
+
+.craft-card-content {
+  padding: 24px;
+}
+
+.craft-card-content h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 20px;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+
+/* 长文图文混排区：使用 float 实现图文环绕 */
+.craft-articles {
+  padding: 80px 0;
+  background-color: #FFFFFF;
+}
+
+.article-row {
+  margin-bottom: 70px;
+  overflow: hidden;
+  border-bottom: 1px solid #E8E0CE;
+  padding-bottom: 40px;
+}
+
+.article-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* 奇数行：图片左浮，文字右环绕（float 实现图文环绕） */
+.article-row:nth-child(odd) .article-image {
+  float: left;
+  margin: 0 30px 20px 0;
+}
+
+/* 偶数行：图片右浮，文字左环绕 */
+.article-row:nth-child(even) .article-image {
+  float: right;
+  margin: 0 0 20px 30px;
+}
+
+.article-image {
+  width: 320px;
+  height: 220px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.article-row:hover .article-image img {
+  transform: scale(1.05);
+}
+
+.article-content {
+  overflow: hidden;
+}
+
+.article-content h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 24px;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.article-content .article-meta {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  display: block;
+}
+
+
+/* 表单项：移动端上下堆叠 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #D4C9B0;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  background-color: var(--bg-color);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(166, 43, 31, 0.15);
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* 同意条款：checkbox 单独布局 */
+.form-group.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.form-group.checkbox-group label {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.form-group.checkbox-group input[type="checkbox"] {
+  width: auto;
+  margin-top: 3px;
+}
+
+/* 错误提示文字 */
+.error-msg {
+  color: #D32F2F;
+  font-size: 12px;
+  margin-top: 5px;
+  display: none;
+  font-weight: 500;
+}
+
+.error-msg.show {
+  display: block;
+}
+
+/* 输入错误状态 */
+.input-error {
+  border-color: #D32F2F !important;
+}
+
+/* 提交按钮区 */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* 响应式：表单在移动端上下堆叠 */
+@media (max-width: 768px) {
+  .reservation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-group.checkbox-group {
+    grid-column: 1 / -1;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .article-image {
+    width: 100%;
+    height: 200px;
+    float: none !important;
+    margin: 0 0 20px 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-container {
+    padding: 30px 20px;
+  }
+  .craft-card-content h3 {
+    font-size: 18px;
+  }
+  .article-content h3 {
+    font-size: 20px;
+  }
+}
+.article-content p {
+  font-size: 16px;
+  color: var(--text-color);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+/* figure + figcaption 排版 */
+.craft-figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.craft-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  object-fit: cover;
+}
+
+.craft-figure figcaption {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 10px;
+  display: block;
+  font-style: italic;
+}
+
+/* clearfix：清除浮动，确保父容器包裹浮动子元素 */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 留言/预约体验表单 */
+.craft-form-section {
+  padding: 80px 0;
+  background-color: var(--bg-color);
+}
+
+.form-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 26px;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 30px;
+}
+
+.reservation-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.craft-card-content .craft-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.craft-tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #FDF8EC;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.craft-card-content p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+/* 必填项星号：单独成类，避免行内样式 */
+.required-mark {
+  color: #D32F2F;
+}

@@ -1,0 +1,116 @@
+/* ============================================================
+   reset.css - 基础重置与公共变量
+   职责：统一浏览器默认样式，定义全局 CSS 自定义属性（中国传统色）
+   ============================================================ */
+
+/* 盒子模型全局重置：所有元素使用 border-box，方便 padding/border 计算 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* HTML 根元素：设置基础字号与滚动行为 */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Body 基础样式 */
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* 链接样式：去掉默认下划线，统一颜色 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 列表去掉默认项目符号 */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 图片不超过容器宽度，保持比例 */
+img {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+/* 表单元素基础样式 */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* 视频与音频响应式 */
+video,
+audio {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   CSS 自定义属性：中国传统色
+   ============================================================ */
+:root {
+  /* 主色：中国红 */
+  --primary-color: #A62B1F;
+  /* 辅色：墨黑 */
+  --secondary-color: #2B2B2B;
+  /* 背景：宣纸米黄 */
+  --bg-color: #F7F1E3;
+  /* 点缀：鎏金 */
+  --accent-color: #C9A227;
+  /* 辅助：青瓷绿 */
+  --green-color: #4A7C59;
+
+  /* 文字颜色 */
+  --text-color: #2B2B2B;
+  --text-light: #6B6B6B;
+  --text-white: #FFFFFF;
+
+  /* 背景色变体 */
+  --card-bg: #FFFFFF;
+  --nav-bg: rgba(247, 241, 227, 0.95);
+  --nav-scrolled-bg: #2B2B2B;
+
+  /* 边框与阴影 */
+  --border-color: #C9A227;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* 圆角与过渡 */
+  --radius: 8px;
+  --transition-fast: 0.3s ease;
+  --transition-normal: 0.5s ease;
+
+  /* 布局相关 */
+  --container-max: 1200px;
+  --header-height: 80px;
+}
+
+/* 选中文本样式：使用鎏金色背景 */
+::selection {
+  background-color: var(--accent-color);
+  color: var(--text-white);
+}
+
+/* 焦点样式：键盘导航辅助 */
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}

@@ -1,0 +1,379 @@
+/* ============================================================
+   index.css - 首页专属样式
+   职责：首页 Hero 区、导语区、卡片区、名菜展示、数据条、视频区、节气滚动文字等样式
+   ============================================================ */
+
+/* Hero 区：全屏背景图 + 渐变遮罩 + background-attachment: fixed 视差 */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  background-image: linear-gradient(rgba(43, 43, 43, 0.45), rgba(43, 43, 43, 0.45)), url("../images/hero-banner.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  display: grid;
+  /* 两个按钮各自一列，列宽随内容收缩，整体居中 */
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 0 20px;
+  text-align: center;
+  color: var(--text-white);
+  padding: 0 20px;
+}
+
+/* Hero 标题：衬线体，中国风古韵 */
+.hero h1 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 56px;
+  font-weight: bold;
+  color: var(--accent-color);
+  margin-bottom: 16px;
+  line-height: 1.2;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 1s ease;
+  /* 标题跨两列，让下方两个按钮并排居中 */
+  grid-column: 1 / -1;
+}
+
+/* Hero 副标题 */
+.hero p {
+  font-size: 20px;
+  margin-bottom: 32px;
+  opacity: 0.95;
+  animation: fadeInUp 1s ease 0.2s both;
+  grid-column: 1 / -1;
+}
+
+/* Hero 按钮 */
+.hero .btn {
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+/* 饮食之道导语区 */
+.food-way {
+  padding: 80px 0;
+  background-color: var(--bg-color);
+}
+
+.food-way .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 50px;
+}
+
+.food-way .way-content {
+  flex: 1 1 400px;
+}
+
+.food-way .way-content h2 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 34px;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+.food-way .way-content p {
+  font-size: 17px;
+  color: var(--text-color);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+/* 竖排装饰文字 */
+.food-way .vertical-text {
+  font-size: 32px;
+  color: var(--primary-color);
+}
+
+/* 三大板块卡片区 */
+.entrance-cards {
+  padding: 80px 0;
+  background-color: #FFFFFF;
+}
+
+.entrance-cards .section-title {
+  margin-bottom: 40px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: var(--card-bg);
+  transition: all var(--transition-normal);
+}
+
+.card-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.card-item:hover .card-image img {
+  transform: scale(1.1);
+}
+
+/* 卡片图片遮罩：hover 时渐显，制造压暗过渡 */
+.card-image::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card-item:hover .card-image::after {
+  opacity: 1;
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card-content h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 22px;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* 经典名菜区：交替左右图文布局 */
+.classic-dishes {
+  padding: 80px 0;
+  background-color: var(--bg-color);
+}
+
+.dish-row {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 70px;
+  flex-wrap: wrap;
+}
+
+/* 奇数行：左图右文；偶数行：右图左文（flex-direction 交替） */
+.dish-row:nth-child(odd) {
+  flex-direction: row;
+}
+
+.dish-row:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.dish-image {
+  flex: 1 1 300px;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+}
+
+.dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.dish-row:hover .dish-image img {
+  transform: scale(1.05);
+}
+
+.dish-content {
+  flex: 1 1 400px;
+}
+
+.dish-content h3 {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 26px;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.dish-content .dish-origin {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.dish-content p {
+  font-size: 16px;
+  color: var(--text-color);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.dish-content .btn {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* 数据条区：无序列表 + 数字滚动动画 */
+.data-section {
+  padding: 80px 0;
+  background-color: #FFFFFF;
+}
+
+.data-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.data-item {
+  text-align: center;
+  min-width: 150px;
+}
+
+.data-number {
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 8px;
+  transition: all var(--transition-normal);
+}
+
+.data-label {
+  font-size: 16px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* 美食纪录视频区 */
+.video-section {
+  padding: 80px 0;
+  background-color: var(--bg-color);
+}
+
+.video-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--border-color);
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* 固定 16:9 画幅，加载前也占好位置，避免布局跳动 */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: #000;
+}
+
+/* 视频说明文字：居中、限宽，替代原先的行内样式 */
+.video-desc {
+  max-width: 760px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+.video-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+/* 首页响应式 */
+@media (max-width: 992px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+  .hero p {
+    font-size: 18px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dish-row {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 600px;
+    padding: 0 15px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .food-way .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .food-way .vertical-text {
+    display: none;
+  }
+  .dish-row:nth-child(even) {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+  .hero .btn {
+    width: 100%;
+    margin: 8px 0;
+    display: block;
+    grid-column: 1 / -1;
+  }
+  .data-number {
+    font-size: 36px;
+  }
+}

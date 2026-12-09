@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 / 注册 | 寻味中华</title>
+  <meta name="description" content="寻味中华账号登录与注册，登录后可收藏经典名菜、记录节令食单、关注非遗技艺。">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <!-- 左侧品牌区：美食大图 + 中式文案 -->
+    <aside class="auth-brand" aria-hidden="false">
+      <div class="auth-brand-inner">
+        <a href="index.html" class="auth-brand-logo">寻味<span>中华</span></a>
+        <h2 class="auth-brand-title">一箸一世界<br>一味一千年</h2>
+        <p class="auth-brand-desc">八大菜系、节令食俗、非遗技艺，登录后把喜欢的味道收进自己的食单。</p>
+
+        <ul class="auth-brand-facts">
+          <li><strong>8</strong><span>大传统菜系</span></li>
+          <li><strong>24</strong><span>节气食单</span></li>
+          <li><strong>5000</strong><span>年饮食文明</span></li>
+        </ul>
+      </div>
+
+      <span class="auth-seal" aria-hidden="true">寻<span>味</span></span>
+      <span class="auth-vertical" aria-hidden="true">中华饮食文化</span>
+    </aside>
+
+    <!-- 右侧表单区 -->
+    <main class="auth-main">
+      <a href="index.html" class="auth-back">← 返回首页</a>
+
+      <div class="auth-brand-mini">
+        <a href="index.html" class="auth-brand-logo">寻味<span>中华</span></a>
+        <p>一箸一世界，一味一千年</p>
+      </div>
+
+      <div class="auth-card">
+        <header class="auth-head">
+          <h1 id="authTitle">欢迎回来</h1>
+          <p class="auth-subtitle" id="authSubtitle">登录后即可收藏名菜、记录节令食单</p>
+        </header>
+
+        <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+          <button type="button" class="auth-tab is-active" id="tabLogin" role="tab"
+                  aria-selected="true" aria-controls="panelLogin">登录</button>
+          <button type="button" class="auth-tab" id="tabRegister" role="tab"
+                  aria-selected="false" aria-controls="panelRegister" tabindex="-1">注册</button>
+          <span class="auth-tab-indicator" aria-hidden="true"></span>
+        </div>
+
+        <!-- 登录面板 -->
+        <section class="auth-panel is-active" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="auth-field">
+              <label for="loginAccount">手机号 / 邮箱</label>
+              <div class="auth-input-wrap">
+                <input type="text" id="loginAccount" name="account" placeholder="请输入手机号或邮箱"
+                       autocomplete="username" aria-describedby="loginAccountError">
+              </div>
+              <p class="auth-error" id="loginAccountError" role="alert"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="loginPassword">密码</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="loginPassword" name="password" placeholder="请输入密码"
+                       autocomplete="current-password" aria-describedby="loginPasswordError">
+                <button type="button" class="auth-eye" data-target="loginPassword"
+                        aria-pressed="false" aria-label="显示密码">显示</button>
+              </div>
+              <p class="auth-error" id="loginPasswordError" role="alert"></p>
+            </div>
+
+            <div class="auth-row">
+              <label class="auth-check" for="remember">
+                <input type="checkbox" id="remember" name="remember">
+                <span class="auth-check-box" aria-hidden="true"></span>
+                <span>记住我</span>
+              </label>
+              <a href="#" class="auth-link" id="forgotLink">忘记密码？</a>
+            </div>
+
+            <button type="submit" class="auth-submit">登 录</button>
+
+            <p class="auth-tip">本站为课程考核作品，账号信息只保存在浏览器本地，不会上传服务器。</p>
+          </form>
+
+          <div class="auth-divider"><span>其他方式登录</span></div>
+
+          <div class="auth-oauth">
+            <button type="button" class="auth-oauth-btn" data-platform="微信">微信</button>
+            <button type="button" class="auth-oauth-btn" data-platform="QQ">QQ</button>
+            <button type="button" class="auth-oauth-btn" data-platform="微博">微博</button>
+          </div>
+        </section>
+
+        <!-- 注册面板 -->
+        <section class="auth-panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="auth-field">
+              <label for="regName">昵称</label>
+              <div class="auth-input-wrap">
+                <input type="text" id="regName" name="nickname" placeholder="2-16 个字符，支持中文"
+                       autocomplete="nickname" aria-describedby="regNameError">
+              </div>
+              <p class="auth-error" id="regNameError" role="alert"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="regEmail">邮箱</label>
+              <div class="auth-input-wrap">
+                <input type="email" id="regEmail" name="email" placeholder="用于找回密码"
+                       autocomplete="email" aria-describedby="regEmailError">
+              </div>
+              <p class="auth-error" id="regEmailError" role="alert"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="regPassword">密码</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="regPassword" name="password" placeholder="至少 8 位，含字母与数字"
+                       autocomplete="new-password" aria-describedby="regPasswordError regPasswordStrength">
+                <button type="button" class="auth-eye" data-target="regPassword"
+                        aria-pressed="false" aria-label="显示密码">显示</button>
+              </div>
+              <div class="auth-strength" id="regPasswordStrength" aria-live="polite">
+                <span class="auth-strength-bar"><i></i><i></i><i></i></span>
+                <span class="auth-strength-text">密码强度</span>
+              </div>
+              <p class="auth-error" id="regPasswordError" role="alert"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="regConfirm">确认密码</label>
+              <div class="auth-input-wrap">
+                <input type="password" id="regConfirm" name="confirm" placeholder="请再次输入密码"
+                       autocomplete="new-password" aria-describedby="regConfirmError">
+                <button type="button" class="auth-eye" data-target="regConfirm"
+                        aria-pressed="false" aria-label="显示密码">显示</button>
+              </div>
+              <p class="auth-error" id="regConfirmError" role="alert"></p>
+            </div>
+
+            <label class="auth-check auth-check-agree" for="regAgree">
+              <input type="checkbox" id="regAgree" name="agree" aria-describedby="regAgreeError">
+              <span class="auth-check-box" aria-hidden="true"></span>
+              <span>我已阅读并同意 <a href="#" class="auth-link">《用户协议》</a>与<a href="#" class="auth-link">《隐私政策》</a></span>
+            </label>
+            <p class="auth-error" id="regAgreeError" role="alert"></p>
+
+            <button type="submit" class="auth-submit">注 册</button>
+          </form>
+        </section>
+      </div>
+
+      <p class="auth-copyright">© 2026 寻味中华 · 中华传统美食文化网站</p>
+    </main>
+  </div>
+
+  <div class="auth-toast" id="authToast" role="status" aria-live="polite"></div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
